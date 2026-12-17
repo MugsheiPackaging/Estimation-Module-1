@@ -1,18 +1,21 @@
-# Mugshei Packaging Estimation V1.3
+# Mugshei Packaging Estimation V2.0
 
 Deploy this as a standalone PHP and MySQL application alongside the existing chat module. It uses its own database and staff accounts. An example URL is `https://yourdomain.com/estimation/`.
 
-## Upgrade from V1.1 or V1.2
+## Upgrade from V1.1, V1.2, or V1.3
 
-1. Back up the deployed module folder and keep its `config.php`.
-2. Extract the V1.3 ZIP and replace the shipped files in the existing `estimation` directory, including the `assets` folder. Keep the deployed `config.php` and database connection.
-3. Reload the queue. Hover over a round icon or focus it with Tab to see its action name. Test the links from the CSR, Estimating, Verification, Production, Shipping, and Reports queues.
+1. Keep the existing Super Admin session open in the current browser. Back up the deployed `estimation` folder and database.
+2. Extract the V2.0 ZIP and replace the shipped files in the existing `estimation` directory, including `assets`. Keep `config.php`, the database connection, the site URL, and the hosting PHP session settings. The V1.1 through V1.3 database schema already supports V2.0.
+3. In the existing browser tab, reload the page and open **Sign-in Details**. Enter a username using 2–40 characters. Set and confirm a new password, then select **Save sign-in details**. Super Admin is asked only for the new password. Leave both password fields blank if you only want to change the username.
+4. Verify the new username and password in a separate private browser window while leaving the original session open.
 
-This upgrade uses the existing database schema.
+Super Admin and Admin can update their own passwords. Admin enters the current password. Standard staff can ask an authorized administrator to reset a password from **Accounts**.
 
-## Upgrade directly from V1 to V1.3
+Replacing the application files and saving your own credentials preserve active sessions. Normal session expiration still applies. An administrator's reset of another user's password, suspension, or deletion continues to revoke that user's sessions. If the original Super Admin session has already expired, this screen requires a working sign-in.
 
-V1.3 includes the V1.1 and V1.2 changes. Use this guide to upgrade from V1 in one step.
+## Upgrade directly from V1 to V2.0
+
+V2.0 includes the V1.1, V1.2, and V1.3 changes. Use this guide to upgrade from V1 in one step.
 
 1. Pause use of the estimation module while upgrading. Back up its database through phpMyAdmin and download a copy of the deployed `estimation` folder, including the original `config.php`.
 2. In phpMyAdmin, select the existing estimation database. Open **SQL** and run the two statements below once for a V1 database. If the database already has a `username` column and a `deleted_at` column, skip the ALTER statement. Run the UPDATE if any old email-based logins still remain in the username column.
@@ -28,9 +31,9 @@ V1.3 includes the V1.1 and V1.2 changes. Use this guide to upgrade from V1 in on
    ```
 
    This gives existing accounts usernames based on their IDs, such as `staff-1`. Existing passwords, roles, account statuses, order history and invoice records carry over. To find the usernames, run `SELECT id, name, username, role FROM me_users ORDER BY id;`. Share each person's username privately.
-3. Extract the V1.3 ZIP, then replace the shipped files in the deployed `estimation` directory with their V1.3 counterparts, including the `assets` files and `.htaccess`. Keep the deployed `config.php` and database connection.
+3. Extract the V2.0 ZIP, then replace the shipped files in the deployed `estimation` directory with their V2.0 counterparts, including the `assets` files and `.htaccess`. Keep the deployed `config.php` and database connection.
 4. Reload the page and sign in as Super Admin with the new username and existing password. Check **Accounts**, then open the operational queues to verify the new Actions column. Use sample records for deletion tests.
-5. If rolling back, restore both the V1 application files and the database backup taken before the upgrade. Restore on a test copy first if staff already entered new records in V1.3.
+5. If rolling back, restore both the V1 application files and the database backup taken before the upgrade. Restore on a test copy first if staff already entered new records in V2.0.
 
 ## Fresh installation
 
@@ -70,7 +73,7 @@ V1.3 includes the V1.1 and V1.2 changes. Use this guide to upgrade from V1 in on
 1. Open the HTTPS module URL and complete the setup form with the setup key, Super Admin name, username, and a password of at least 12 characters.
 2. Sign in as Super Admin. Confirm that the sign-in page now replaces the setup form. You can clear the setup key from `config.php` after setup.
 3. Open **Accounts** and create the first Admin account. Create separate staff accounts with the CSR, Estimator, Verifier, Production Foreman, Shipper and HR designations.
-4. Share each staff member's initial password privately and have them change it from **Password** after their first sign-in. Super Admin and Admin can create accounts, suspend or restore allowed accounts, reset passwords, and delete users. A reset, suspension, or deletion invalidates existing sessions. Admin cannot manage Super Admin accounts. Staff history retains the names of deleted users where they were associated with work.
+4. Share each staff member’s initial password privately. Admins can change their own password under **Password**. Super Admins can manage their own sign-in under **Sign-in Details**. Super Admin and Admin can create accounts, suspend or restore allowed accounts, reset passwords, and delete users. A reset, suspension, or deletion invalidates existing sessions. Admin cannot manage Super Admin accounts. Staff history retains the names of deleted users where they were associated with work.
 
 ### 6. Run an acceptance test
 
